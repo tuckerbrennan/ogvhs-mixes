@@ -11,3 +11,6 @@
 ## 2026-12-21: New mixes go through the repo
 - **Only audio is uploaded straight to S3** (the shared Prod `audio/` folder). Everything else is committed to `site/` and deployed Dev → Prod. The steps are in `CLAUDE.md`, so any Claude session follows them.
 - **The Prod deploy stops if the Prod bucket has pages that aren't in the repo**, so a direct upload can't be silently deleted. *Test:* the first Prod deploy should pass (the repo matches today's Prod).
+
+## 2026-12-21: Deploy role accepts GitHub's newer sign-in format
+- GitHub Actions now identifies repos as `repo:tuckerbrennan@<id>/ogvhs-mixes@<id>:...`. The AWS role `ogvhs-mixes-github-deploy` accepts both that format and the older `repo:tuckerbrennan/ogvhs-mixes:...`. This change is in AWS only; nothing in the repo changed for it.
