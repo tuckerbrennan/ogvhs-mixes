@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>A guy doing his best..... · OGVHS Mixes</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="https://mixes.ogvhs.com/mix/a-guy-doing-his-best/">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0e0d0c;color:#f3efe8;font:14px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+.wrap{position:relative;height:100%;background:#0e0d0c center/cover no-repeat;background-image:url('https://mixes.ogvhs.com/art/a-guy-doing-his-best.jpg')}
+.shade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0) 35%,rgba(0,0,0,.85) 100%)}
+.big{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;border:0;background:rgba(14,13,12,.78);color:#fff;font-size:34px;cursor:pointer;display:grid;place-items:center;padding-left:6px}
+.big.on{padding-left:0;font-size:30px}
+.bar{position:absolute;left:0;right:0;bottom:0;padding:12px 14px}
+.t{display:block;color:#fff;text-decoration:none;font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row{display:flex;align-items:center;gap:10px;margin-top:8px}
+input{flex:1;accent-color:#e8b04a}.time{font-variant-numeric:tabular-nums;font-size:12px;opacity:.85;white-space:nowrap}
+.by{font-size:12px;opacity:.75;margin-top:6px}.by a{color:inherit}
+@media (max-height:200px){.big{width:56px;height:56px;font-size:22px;top:35%}}
+</style><!-- ga4 --><script>if(navigator.globalPrivacyControl!==true){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-5PPHF63XZ2');var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-5PPHF63XZ2';document.head.appendChild(s);var p={};document.addEventListener('play',function(e){var m=/audio\/(?:lite\/)?([^\/?]+)\.m4a/.exec((e.target&&e.target.currentSrc)||'');if(m&&!p[m[1]]){p[m[1]]=1;gtag('event','mix_play',{mix:m[1]})}},true)}</script>
+</head><body>
+<div class="wrap"><div class="shade"></div>
+<button class="big" id="b" aria-label="Play">&#9654;</button>
+<div class="bar"><a class="t" href="https://mixes.ogvhs.com/mix/a-guy-doing-his-best/" target="_blank" rel="noopener">A guy doing his best.....</a>
+<div class="row"><input id="s" type="range" min="0" max="1000" value="0" aria-label="Seek"><span class="time"><span id="c">0:00</span> / <span id="d">0:00</span></span></div>
+<div class="by">DJ OGVHS · <a href="https://mixes.ogvhs.com/mix/a-guy-doing-his-best/" target="_blank" rel="noopener">Full tracklist on mixes.ogvhs.com</a></div></div></div>
+<audio id="a" preload="none" playsinline src="https://mixes.ogvhs.com/audio/lite/a-guy-doing-his-best.m4a"></audio>
+<script>
+(function(){var a=document.getElementById('a'),b=document.getElementById('b'),s=document.getElementById('s'),c=document.getElementById('c'),d=document.getElementById('d'),full="https://mixes.ogvhs.com/audio/a-guy-doing-his-best.m4a",fell=false,drag=false;
+function f(x){x=Math.floor(x||0);var h=Math.floor(x/3600),m=Math.floor(x%3600/60),q=('0'+x%60).slice(-2);return h?h+':'+('0'+m).slice(-2)+':'+q:m+':'+q}
+d.textContent=f(3010);
+function ui(){var on=!a.paused;b.innerHTML=on?'&#10074;&#10074;':'&#9654;';b.className='big'+(on?' on':'');b.setAttribute('aria-label',on?'Pause':'Play')}
+b.onclick=function(){a.paused?a.play():a.pause()};
+a.onplay=a.onpause=ui;
+a.onerror=function(){if(!fell){fell=true;var t=a.currentTime;a.src=full;a.load();a.currentTime=t;a.play()}};
+a.ontimeupdate=function(){c.textContent=f(a.currentTime);if(a.duration&&!drag)s.value=a.currentTime/a.duration*1000};
+a.onloadedmetadata=function(){d.textContent=f(a.duration)};
+s.oninput=function(){drag=true;if(a.duration)c.textContent=f(s.value/1000*a.duration)};
+s.onchange=function(){drag=false;if(a.duration)a.currentTime=s.value/1000*a.duration;else{a.play()}};
+if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:"A guy doing his best.....",artist:'DJ OGVHS',artwork:[{"src": "https://mixes.ogvhs.com/art/a-guy-doing-his-best.jpg", "sizes": "1024x1024", "type": "image/jpeg"}]})}
+})();
+</script></body></html>

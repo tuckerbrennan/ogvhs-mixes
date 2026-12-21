@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mixes.ogvhs.com/sitemap.xml
