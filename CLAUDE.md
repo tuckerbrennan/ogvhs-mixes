@@ -18,3 +18,6 @@ This repo is the source of truth for https://mixes.ogvhs.com. **Never upload sit
 The Prod deploy refuses to run if the Prod bucket has files (outside `audio/` and `_build/`) that are not in `site/`. That means someone uploaded directly. Copy those files into `site/` and commit them first; never bypass the check.
 
 Read `REQUIREMENTS.md` and `DESIGN_DECISIONS.md` before changing behavior, and log new build-time decisions in `DESIGN_DECISIONS.md`.
+
+## Merging
+Tucker has authorized Claude to merge its own PRs in this repo (2026-12-21). Once a PR is ready, mark it ready for review and merge it; merging to `main` deploys to Dev. This does not extend to Prod deploys, which still need Tucker's say-so.
