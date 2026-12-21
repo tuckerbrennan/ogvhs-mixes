@@ -1,0 +1,56 @@
+name: Deploy site
+
+# Push to main -> Dev (mixes-dev.ogvhs.com).
+# Production (mixes.ogvhs.com) only by running this workflow manually with target=prod.
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', '.github/workflows/deploy.yml']
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'Where to deploy'
+        required: true
+        default: dev
+        type: choice
+        options: [dev, prod]
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency: deploy-${{ github.event.inputs.target || 'dev' }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      TARGET: ${{ github.event.inputs.target || 'dev' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::242088067567:role/ogvhs-mixes-github-deploy
+          aws-region: us-east-2
+      - name: Pick environment
+        run: |
+          if [ "$TARGET" = prod ]; then
+            echo "BUCKET=ogvhs-mixes-site-242088067567" >> $GITHUB_ENV
+            echo "DIST=E1DEU484RXU0A4" >> $GITHUB_ENV
+          else
+            echo "BUCKET=ogvhs-mixes-dev-site-242088067567" >> $GITHUB_ENV
+            echo "DIST=E3KLQYG69FLKV2" >> $GITHUB_ENV
+            # Keep Dev out of search engines.
+            printf 'User-agent: *\nDisallow: /\n' > site/robots.txt
+          fi
+      - name: Block Prod deploy if Prod has files missing from the repo
+        if: env.TARGET == 'prod'
+        run: |
+          extra=$(comm -23 <(aws s3 ls "s3://$BUCKET" --recursive | awk '{print $4}' | grep -v -e '^audio/' -e '^_build/' | sort) <(cd site && find . -type f | sed 's|^\./||' | sort))
+          if [ -n "$extra" ]; then
+            echo "::error::Prod has files that are not in the repo (direct upload?). Add them to site/ first:"; echo "$extra"; exit 1
+          fi
+      - name: Sync site (audio and backups are never touched)
+        run: aws s3 sync site "s3://$BUCKET" --delete --exclude "audio/*" --exclude "_build/*"
+      - name: Invalidate CloudFront
+        run: aws cloudfront create-invalidation --distribution-id "$DIST" --paths "/*"
