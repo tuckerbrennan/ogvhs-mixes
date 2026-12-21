@@ -7,3 +7,7 @@
 - **Dev is hidden from search engines** (deploy rewrites `robots.txt` to disallow everything).
 - **Deploys use GitHub Actions with an AWS role scoped to this repo** (`ogvhs-mixes-github-deploy`), no stored AWS keys. It can only write these two site buckets and invalidate these two CloudFront distributions.
 - **Deploys never touch `audio/` or `_build/`** in either bucket.
+
+## 2026-12-21: New mixes go through the repo
+- **Only audio is uploaded straight to S3** (the shared Prod `audio/` folder). Everything else is committed to `site/` and deployed Dev → Prod. The steps are in `CLAUDE.md`, so any Claude session follows them.
+- **The Prod deploy stops if the Prod bucket has pages that aren't in the repo**, so a direct upload can't be silently deleted. *Test:* the first Prod deploy should pass (the repo matches today's Prod).

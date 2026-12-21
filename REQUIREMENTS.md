@@ -21,3 +21,4 @@ Running list of requirements for the DJ OGVHS mixes site. Last updated 2026-12-2
   - **Dev:** https://mixes-dev.ogvhs.com, deployed automatically on every push to `main`. Hidden from search engines.
   - **Prod:** https://mixes.ogvhs.com, deployed only by manually running the "Deploy site" workflow with target `prod`.
 - Dev plays the same audio as Prod. It does not hold its own copy.
+- New mixes are added through this repo (see `CLAUDE.md`); only audio is uploaded directly to S3.

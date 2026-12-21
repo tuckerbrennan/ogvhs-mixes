@@ -43,6 +43,13 @@ jobs:
             # Keep Dev out of search engines.
             printf 'User-agent: *\nDisallow: /\n' > site/robots.txt
           fi
+      - name: Block Prod deploy if Prod has files missing from the repo
+        if: env.TARGET == 'prod'
+        run: |
+          extra=$(comm -23 <(aws s3 ls "s3://$BUCKET" --recursive | awk '{print $4}' | grep -v -e '^audio/' -e '^_build/' | sort) <(cd site && find . -type f | sed 's|^\./||' | sort))
+          if [ -n "$extra" ]; then
+            echo "::error::Prod has files that are not in the repo (direct upload?). Add them to site/ first:"; echo "$extra"; exit 1
+          fi
       - name: Sync site (audio and backups are never touched)
         run: aws s3 sync site "s3://$BUCKET" --delete --exclude "audio/*" --exclude "_build/*"
       - name: Invalidate CloudFront
