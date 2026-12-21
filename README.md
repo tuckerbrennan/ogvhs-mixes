@@ -9,3 +9,9 @@ Snapshot of the live mixes.ogvhs.com, imported from production on 2026-12-21.
 - `lambda/comments/`: the `ogvhs-mixes-comments` Lambda (Node 22, us-east-2), routed at `/api/*`. Its secrets live in AWS (Secrets Manager / env vars), not here.
 
 This is the generated output. The generator that builds these pages (if any) still lives on the build machine.
+
+## Environments and deploys
+- Dev: https://mixes-dev.ogvhs.com (S3 `ogvhs-mixes-dev-site-242088067567`, CloudFront `E3KLQYG69FLKV2`). Push to `main` deploys here.
+- Prod: https://mixes.ogvhs.com. Actions → "Deploy site" → Run workflow → target `prod`.
+
+See `REQUIREMENTS.md` and `DESIGN_DECISIONS.md`.
