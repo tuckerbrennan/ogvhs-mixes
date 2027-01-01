@@ -21,3 +21,8 @@
 - **Tags:** Mixcloud has none, so it uses the original Arch Rivals tags (Hip Hop, Battle rap, Dancehall, Mumble rap, Rap).
 - **Description:** Mixcloud's, "Sometimes ya gotta hit it twice". No tracklist (Mixcloud has none).
 - **Cover:** the portrait NES-box source is fit into a square on the site's dark background for thumbnails, not cropped. The full cover is also on the mix page, styled as a tilted NES box (flattens on hover; no tilt for reduced-motion users) and links to the full-size image at `/art/full/arch-rivals-remastered.jpg`. *Test:* the box looks right on phone and desktop.
+
+## 2027-01-01: New Year New Us
+- Two identical copies of the WAV were in Drive's Mixes folder; used the newer one (18:27 upload).
+- Cover, description, and tags (Mash Ups, Hip Hop, Gangsta rap, Alternative rock) come from Mixcloud. No tracklist on Mixcloud.
+- Audio encoded the same as every other mix (192k full, 128k lite AAC at 44.1 kHz).
