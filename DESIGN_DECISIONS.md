@@ -14,3 +14,10 @@
 
 ## 2026-12-21: Deploy role accepts GitHub's newer sign-in format
 - GitHub Actions now identifies repos as `repo:tuckerbrennan@<id>/ogvhs-mixes@<id>:...`. The AWS role `ogvhs-mixes-github-deploy` accepts both that format and the older `repo:tuckerbrennan/ogvhs-mixes:...`. This change is in AWS only; nothing in the repo changed for it.
+
+## 2027-01-01: Arch Rivals Remastered
+- **Title and slug:** "Arch Rivals Remastered" (`arch-rivals-remastered`), matching Mixcloud. It's a separate mix from the original Arch Rivals, which stays. *Test:* both mixes show on the home page.
+- **Audio:** 192k AAC `.m4a` plus 128k "lite" version, both encoded from the 48 kHz WAV and resampled to 44.1 kHz, same as every other mix on the site.
+- **Tags:** Mixcloud has none, so it uses the original Arch Rivals tags (Hip Hop, Battle rap, Dancehall, Mumble rap, Rap).
+- **Description:** Mixcloud's, "Sometimes ya gotta hit it twice". No tracklist (Mixcloud has none).
+- **Cover:** the portrait NES-box source is fit into a square on the site's dark background for thumbnails, not cropped. The full cover is also on the mix page, styled as a tilted NES box (flattens on hover; no tilt for reduced-motion users) and links to the full-size image at `/art/full/arch-rivals-remastered.jpg`. *Test:* the box looks right on phone and desktop.
